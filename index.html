@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Melody Rodriguez | Automotive Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#faf7f2;
+    --primary:#7a1e2c;
+    --secondary:#c9b49a;
+    --text:#222;
+    --white:#fff;
+
+    --shadow:
+    0 15px 60px rgba(0,0,0,.08);
+
+    --shadow-lg:
+    0 30px 90px rgba(0,0,0,.12);
+
+    --radius:32px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    padding:80px 24px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* background lighting */
+
+.hero::before{
+    content:'';
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(122,30,44,.10),
+        transparent 65%
+    );
+
+    top:-450px;
+    left:50%;
+    transform:translateX(-50%);
+
+    pointer-events:none;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(201,180,154,.20),
+        transparent 70%
+    );
+
+    bottom:-250px;
+    right:-150px;
+
+    pointer-events:none;
+}
+
+.hero > div{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+}
+
+/* floating portrait */
+
+.profile{
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    margin:0 auto 45px;
+
+    border:7px solid rgba(122,30,44,.15);
+
+    box-shadow:
+    0 0 0 20px rgba(255,255,255,.45),
+    var(--shadow-lg);
+
+    transition:.6s ease;
+}
+
+.profile:hover{
+    transform:
+    translateY(-8px)
+    scale(1.02);
+}
+
+.profile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* portfolio label */
+
+.hero small{
+    display:inline-block;
+
+    letter-spacing:6px;
+    text-transform:uppercase;
+
+    color:var(--primary);
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+    position:relative;
+}
+
+.hero small::before,
+.hero small::after{
+    content:'';
+
+    position:absolute;
+    top:50%;
+
+    width:50px;
+    height:1px;
+
+    background:var(--secondary);
+}
+
+.hero small::before{
+    right:calc(100% + 15px);
+}
+
+.hero small::after{
+    left:calc(100% + 15px);
+}
+
+/* massive luxury heading */
+
+.hero h1{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(5rem,13vw,9rem);
+
+    line-height:.82;
+
+    letter-spacing:-4px;
+
+    color:var(--primary);
+
+    margin-bottom:28px;
+
+    text-shadow:
+    0 10px 40px rgba(122,30,44,.08);
+}
+
+.hero p{
+    max-width:720px;
+
+    margin:auto;
+
+    font-size:1.1rem;
+
+    line-height:2;
+
+    color:#666;
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+section{
+    padding:120px 8%;
+}
+
+.section-title{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(3rem,8vw,5rem);
+
+    color:var(--primary);
+
+    margin-bottom:40px;
+
+    position:relative;
+}
+
+.section-title::after{
+    content:'';
+
+    display:block;
+
+    width:80px;
+    height:3px;
+
+    background:var(--secondary);
+
+    margin-top:18px;
+}
+
+.about{
+    max-width:900px;
+
+    line-height:2;
+
+    color:#555;
+
+    font-size:1.05rem;
+}
+
+/* ==========================
+   VEHICLES
+========================== */
+
+.vehicle{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+    margin-bottom:70px;
+
+    background:
+    rgba(255,255,255,.75);
+
+    backdrop-filter:blur(14px);
+
+    border-radius:32px;
+
+    padding:40px;
+
+    box-shadow:var(--shadow);
+
+    transition:.45s ease;
+}
+
+.vehicle:hover{
+    transform:
+    translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+}
+
+.vehicle img{
+    width:100%;
+    aspect-ratio:16/10;
+
+    object-fit:cover;
+
+    border-radius:24px;
+
+    transition:.6s ease;
+}
+
+.vehicle:hover img{
+    transform:scale(1.04);
+}
+
+.vehicle span{
+    color:var(--secondary);
+
+    letter-spacing:4px;
+
+    font-size:.8rem;
+
+    font-weight:700;
+}
+
+.vehicle h3{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(3rem,6vw,4.5rem);
+
+    color:var(--primary);
+
+    line-height:.95;
+
+    margin-top:12px;
+}
+
+.vehicle p{
+    margin-top:22px;
+
+    color:#555;
+
+    line-height:1.9;
+}
+
+/* ==========================
+   QUOTE
+========================== */
+
+.quote{
+    text-align:center;
+
+    background:white;
+
+    border-radius:50px 50px 0 0;
+
+    box-shadow:
+    0 -15px 60px rgba(0,0,0,.04);
+}
+
+.quote h2{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(3rem,10vw,8rem);
+
+    color:var(--primary);
+
+    line-height:.85;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+    padding:80px 20px;
+
+    text-align:center;
+}
+
+footer h3{
+    font-family:'Cormorant Garamond',serif;
+
+    color:var(--primary);
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#777;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+/* ==========================
+   PORTFOLIO CATEGORIES
+========================== */
+
+.services{
+    padding:120px 8%;
+}
+
+.services-header{
+    margin-bottom:60px;
+}
+
+.services-header small{
+    display:block;
+
+    color:var(--secondary);
+
+    letter-spacing:4px;
+
+    font-size:.75rem;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+}
+
+.services-header h2{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:clamp(3.5rem,8vw,6rem);
+
+    line-height:.9;
+
+    color:var(--primary);
+}
+
+.services-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:32px;
+}
+
+.service-card{
+    background:white;
+
+    padding:40px;
+
+    min-height:320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,.05);
+
+    transition:.35s ease;
+}
+
+.service-card:hover{
+    transform:
+    translateY(-8px);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.10);
+}
+
+.service-card span{
+    color:var(--secondary);
+
+    font-weight:700;
+
+    font-size:.9rem;
+
+    margin-bottom:25px;
+}
+
+.service-card h3{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:3rem;
+
+    line-height:.9;
+
+    color:var(--primary);
+
+    margin-bottom:30px;
+}
+
+.service-card p{
+    color:#666;
+
+    line-height:2;
+
+    font-size:.95rem;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.services{
+    padding:80px 24px;
+}
+
+.services-grid{
+    grid-template-columns:1fr;
+}
+
+.service-card{
+    min-height:auto;
+    padding:30px;
+}
+
+.service-card h3{
+    font-size:2.3rem;
+}
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:900px){
+
+.hero{
+    padding:70px 24px;
+}
+
+.profile{
+    width:160px;
+    height:160px;
+
+    box-shadow:
+    0 0 0 12px rgba(255,255,255,.45),
+    var(--shadow);
+}
+
+.hero small{
+    font-size:.7rem;
+    letter-spacing:4px;
+}
+
+.hero small::before,
+.hero small::after{
+    width:25px;
+}
+
+.hero h1{
+    font-size:clamp(3.5rem,15vw,5rem);
+    letter-spacing:-2px;
+}
+
+.hero p{
+    font-size:.95rem;
+    line-height:1.8;
+}
+
+section{
+    padding:80px 24px;
+}
+
+.vehicle{
+    grid-template-columns:1fr;
+    gap:24px;
+    padding:20px;
+}
+
+.vehicle h3{
+    font-size:2.4rem;
+}
+
+.quote h2{
+    font-size:2.8rem;
+}
+}
+
+@media(max-width:480px){
+
+.hero{
+    min-height:auto;
+    padding:60px 20px 90px;
+}
+
+.profile{
+    width:140px;
+    height:140px;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.section-title{
+    font-size:2.3rem;
+}
+
+.vehicle h3{
+    font-size:2rem;
+}
+
+.quote h2{
+    font-size:2.2rem;
+}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+<div>
+
+<div class="profile">
+<img src="assets/profile.jpg" alt="Melody Rodriguez">
+</div>
+
+<small>PORTFOLIO</small>
+
+<h1>
+MELODY<br>
+RODRIGUEZ
+</h1>
+
+<p>
+Creative digital marketer specializing in social media management,
+content creation, graphic design, video editing, email marketing,
+and audience engagement strategies for modern brands.
+</p>
+
+</div>
+
+</section>
+<section class="services">
+
+<div class="services-header">
+
+<small>SELECTED WORK</small>
+
+<h2>
+Portfolio Categories
+</h2>
+
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+<span>01</span>
+
+<h3>
+Graphic<br>
+Design
+</h3>
+
+<p>
+Social media graphics, promotional campaigns,
+branding assets, Canva designs and visual content.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<span>02</span>
+
+<h3>
+Video<br>
+Editing
+</h3>
+
+<p>
+Reels, short-form content, marketing videos,
+promotional edits and social media assets.
+</p>
+
+</div>
+
+<div class="service-card">
+
+<span>03</span>
+
+<h3>
+Content<br>
+Creation
+</h3>
+
+<p>
+Copywriting, newsletters, captions, email campaigns,
+blogs and content strategy.
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section>
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about">
+I specialize in strengthening brand presence through engaging multimedia content, targeted campaigns, and seamless digital experiences. With a keen eye for detail and a highly organized workflow, I build tailored marketing assets designed to capture audience attention and deliver measurable business results.
+
+Proficient across social media management, email marketing layouts, graphic design, and strategic influencer collaborations, I thrive in fast-paced environments. I'm dedicated to creating impactful brand narratives that combine modern aesthetics with proactive growth strategies.
+</div>
+
+</section>
+
+<section>
+
+<div class="vehicle">
+
+<img src="assets/crux.jpg" alt="Yamaha Crux">
+
+<div>
+
+<span>PROJECT 01</span>
+
+<h3>Yamaha Crux 2020</h3>
+
+<p>
+A reliable and efficient commuter motorcycle built for
+everyday practicality. Lightweight, economical, and easy
+to maintain, the Crux remains one of the most dependable
+motorcycles for daily transportation.
+</p>
+
+</div>
+
+</div>
+
+<div class="vehicle">
+
+<img src="assets/terracan.jpg" alt="Terracan">
+
+<div>
+
+<span>PROJECT 02</span>
+
+<h3>Hyundai Terracan 2006</h3>
+
+<p>
+A rugged SUV designed for comfort and versatility.
+Its spacious interior and off-road capability make it
+ideal for long journeys and outdoor adventures.
+</p>
+
+</div>
+
+</div>
+
+<div class="vehicle">
+
+<img src="assets/stingray.jpg" alt="Corvette">
+
+<div>
+
+<span>PROJECT 03</span>
+
+<h3>Corvette Stingray 2020</h3>
+
+<p>
+An iconic American sports car featuring a mid-engine
+layout, breathtaking styling, and exceptional
+performance that defines modern automotive engineering.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="quote">
+
+<h2>
+THREE VEHICLES.<br>
+THREE STORIES.
+</h2>
+
+</section>
+
+<footer>
+
+<h3>Melody Rodriguez</h3>
+
+<p> Portfolio</p>
+
+</footer>
+
+</body>
+</html>
